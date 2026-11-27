@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#F5EDDF">
+  <title>Niko's House: Close-Out Questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: only light;
+      --cream: #F5EDDF;
+      --paper: #FFFDF8;
+      --ink: #1C1917;
+      --muted: #4A4238;
+      --line: #D4C8B4;
+      --lagoon: #05668D;
+      --lagoon-deep: #045577;
+      --focus: #05668D;
+      --ok: #0B6E4F;
+      --radius: 12px;
+      --pad: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Hind, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(12px + env(safe-area-inset-top, 0px))
+               calc(var(--pad) + env(safe-area-inset-right, 0px))
+               calc(12px + env(safe-area-inset-bottom, 0px))
+               calc(var(--pad) + env(safe-area-inset-left, 0px));
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 36rem;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 0 12px;
+    }
+
+    h1 {
+      font-family: Khand, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 6.2vw, 2.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .progress {
+      margin: 8px 0 16px;
+    }
+
+    .progress-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    .bar {
+      display: block;
+      height: 8px;
+      border-radius: 999px;
+      background: #E4D8C6;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--lagoon);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .question {
+      font-family: Khand, sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+      line-height: 1.25;
+      margin: 0 0 12px;
+    }
+
+    label.sr,
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 8.5rem;
+      margin: 0;
+      padding: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-family: Hind, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row > * { flex: 1; min-width: 0; }
+
+    button {
+      appearance: none;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Hind, system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--lagoon);
+      border-color: var(--lagoon);
+      color: #fff;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--lagoon-deep);
+      border-color: var(--lagoon-deep);
+    }
+
+    button.ghost:hover:not(:disabled),
+    button.secondary:hover:not(:disabled) {
+      background: #F3EADF;
+    }
+
+    .lede, .note, .thanks-copy, .copied {
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    .copied {
+      min-height: 1.5em;
+      margin: 8px 0 0;
+      font-weight: 600;
+      color: var(--ok);
+    }
+
+    .review-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-list button.item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-weight: 400;
+    }
+
+    .review-list button.item:hover {
+      border-color: var(--lagoon);
+      background: #F7FBFD;
+    }
+
+    .item-q {
+      display: block;
+      font-family: Khand, sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .item-a {
+      display: block;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .item-a.empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .summary-block {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 8px 0 4px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .panel { padding: 24px; }
+      .actions.q-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .actions.q-actions .secondary { flex: 1 1 100%; order: -1; }
+      .actions.q-actions .row { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Niko's House: Close-Out Questions</h1>
+    </header>
+
+    <div id="app"></div>
+  </div>
+  <footer>Built by Machan</footer>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        "Basement furnace 1: model and serial number?",
+        "Outdoor AC condenser 1 (Bryant): model and serial number?",
+        "Outdoor AC condenser 2 (Bryant): model and serial number?",
+        "ERV (energy recovery ventilator): brand, model and serial number?",
+        "Napoleon fireplace: model and serial number (from the rating plate)?",
+        "Garage doors (Clopay): serial or order numbers from all seven doors (sticker on each door's edge)?",
+        "Backup sump pump: brand and model, and does the backup kick on when tested?",
+        "Main water shutoff: where is it located?",
+        "Kitchen ceiling (roof leak watch area): any new staining or drips? Describe what you see.",
+        "Walk-out basement wall insulation: is it installed and complete? Describe what you see."
+      ];
+
+      const TOTAL = QUESTIONS.length;
+      const STORAGE_KEY = "hvc-closeout-v1";
+      const IDK = "I don't know";
+
+      const blank = function () {
+        return {
+          answers: Array(TOTAL).fill(""),
+          step: 0,
+          fromReview: false,
+          submitted: false
+        };
+      };
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return blank();
+          const data = JSON.parse(raw);
+          const state = blank();
+          if (Array.isArray(data.answers)) {
+            for (let i = 0; i < TOTAL; i++) {
+              state.answers[i] = typeof data.answers[i] === "string" ? data.answers[i] : "";
+            }
+          }
+          if (typeof data.step === "number" && data.step >= 0 && data.step <= TOTAL + 1) {
+            state.step = data.step;
+          }
+          state.fromReview = !!data.fromReview;
+          state.submitted = !!data.submitted;
+          return state;
+        } catch (e) {
+          return blank();
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function plainText() {
+        return QUESTIONS.map(function (q, i) {
+          const a = (state.answers[i] || "").trim();
+          return (i + 1) + ". " + q + "\n" + (a || "(No answer)");
+        }).join("\n\n");
+      }
+
+      const app = document.getElementById("app");
+      let state = load();
+      let copyTimer = null;
+
+      function currentAnswer() {
+        const box = document.getElementById("answer");
+        if (box && state.step >= 0 && state.step < TOTAL) {
+          state.answers[state.step] = box.value;
+        }
+      }
+
+      function goQuestion(index, fromReview) {
+        currentAnswer();
+        state.step = index;
+        state.fromReview = !!fromReview;
+        state.submitted = false;
+        save();
+        render();
+      }
+
+      function renderQuestion() {
+        const i = state.step;
+        const n = i + 1;
+        const pct = (n / TOTAL) * 100;
+        const backDisabled = i === 0 && !state.fromReview;
+        const nextLabel = state.fromReview ? "Back To Review" : (i === TOTAL - 1 ? "Review" : "Next");
+        app.innerHTML =
+          '<div class="progress">' +
+            '<p class="progress-label" id="progress-label">' + n + " of " + TOTAL + "</p>" +
+            '<div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + TOTAL +
+              '" aria-valuenow="' + n + '" aria-labelledby="progress-label"><span style="width:' + pct + '%"></span></div>' +
+          "</div>" +
+          '<div class="panel">' +
+            '<h2 class="question" id="q-label">' + escapeHtml(QUESTIONS[i]) + "</h2>" +
+            '<label class="sr" for="answer">Your answer</label>' +
+            '<textarea id="answer" name="answer" rows="6" autocomplete="off" autocapitalize="sentences">' +
+              escapeHtml(state.answers[i] || "") +
+            "</textarea>" +
+            '<div class="actions q-actions">' +
+              '<button type="button" class="secondary" id="btn-idk">I Don\'t Know</button>' +
+              '<div class="row">' +
+                '<button type="button" class="ghost" id="btn-back"' + (backDisabled ? " disabled" : "") + ">Back</button>" +
+                '<button type="button" class="primary" id="btn-next">' + nextLabel + "</button>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+
+        const box = document.getElementById("answer");
+        box.addEventListener("input", function () {
+          state.answers[i] = box.value;
+          save();
+        });
+        document.getElementById("btn-idk").addEventListener("click", function () {
+          state.answers[i] = IDK;
+          if (state.fromReview || i === TOTAL - 1) {
+            state.step = TOTAL;
+            state.fromReview = false;
+          } else {
+            state.step = i + 1;
+            state.fromReview = false;
+          }
+          save();
+          render();
+        });
+        document.getElementById("btn-back").addEventListener("click", function () {
+          currentAnswer();
+          if (state.fromReview) {
+            state.step = TOTAL;
+            state.fromReview = false;
+            save();
+            render();
+          } else {
+            goQuestion(i - 1, false);
+          }
+        });
+        document.getElementById("btn-next").addEventListener("click", function () {
+          currentAnswer();
+          if (state.fromReview || i === TOTAL - 1) {
+            state.step = TOTAL;
+            state.fromReview = false;
+            save();
+            render();
+          } else {
+            goQuestion(i + 1, false);
+          }
+        });
+        setTimeout(function () { box.focus(); }, 0);
+      }
+
+      function renderReview() {
+        const items = QUESTIONS.map(function (q, i) {
+          const a = (state.answers[i] || "").trim();
+          const body = a
+            ? '<span class="item-a">' + escapeHtml(a) + "</span>"
+            : '<span class="item-a empty">(No answer yet)</span>';
+          return '<li><button type="button" class="item" data-i="' + i + '">' +
+            '<span class="item-q">' + (i + 1) + ". " + escapeHtml(q) + "</span>" +
+            body +
+            "</button></li>";
+        }).join("");
+
+        app.innerHTML =
+          '<div class="progress">' +
+            '<p class="progress-label" id="progress-label">Review</p>' +
+            '<div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + TOTAL +
+              '" aria-valuenow="' + TOTAL + '" aria-labelledby="progress-label"><span style="width:100%"></span></div>' +
+          "</div>" +
+          '<div class="panel">' +
+            '<h2 class="question">Review Your Answers</h2>' +
+            '<p class="lede">Tap any answer to go back and edit it.</p>' +
+            '<ul class="review-list">' + items + "</ul>" +
+            '<div class="actions">' +
+              '<div class="row">' +
+                '<button type="button" class="ghost" id="btn-back">Back</button>' +
+                '<button type="button" class="primary" id="btn-submit">Submit</button>' +
+              "</div>" +
+            "</div>" +
+          "</div>";
+
+        app.querySelectorAll("button.item").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            goQuestion(Number(btn.getAttribute("data-i")), true);
+          });
+        });
+        document.getElementById("btn-back").addEventListener("click", function () {
+          goQuestion(TOTAL - 1, false);
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          state.step = TOTAL + 1;
+          state.submitted = true;
+          state.fromReview = false;
+          save();
+          render();
+        });
+      }
+
+      function renderThanks() {
+        app.innerHTML =
+          '<div class="panel">' +
+            '<h2 class="question">Thank You</h2>' +
+            '<p class="thanks-copy">Your answers are saved on this device. Use Copy Answers to keep a plain-text copy.</p>' +
+            '<div class="summary-block" id="summary-text">' + escapeHtml(plainText()) + "</div>" +
+            '<div class="actions">' +
+              '<button type="button" class="primary" id="btn-copy">Copy Answers</button>' +
+              '<button type="button" class="ghost" id="btn-review">Back To Review</button>' +
+            "</div>" +
+            '<p class="copied" id="copy-msg" aria-live="polite"></p>' +
+          "</div>";
+
+        document.getElementById("btn-copy").addEventListener("click", function () {
+          const text = plainText();
+          const msg = document.getElementById("copy-msg");
+          function ok() {
+            msg.textContent = "Copied.";
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () { msg.textContent = ""; }, 2500);
+          }
+          function fail() {
+            msg.textContent = "Copy failed. You can select the text above instead.";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(ok).catch(function () {
+              fallbackCopy(text, ok, fail);
+            });
+          } else {
+            fallbackCopy(text, ok, fail);
+          }
+        });
+        document.getElementById("btn-review").addEventListener("click", function () {
+          state.step = TOTAL;
+          state.submitted = false;
+          save();
+          render();
+        });
+      }
+
+      function fallbackCopy(text, ok, fail) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          const worked = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (worked) ok();
+          else fail();
+        } catch (e) {
+          fail();
+        }
+      }
+
+      function render() {
+        if (state.submitted || state.step >= TOTAL + 1) {
+          renderThanks();
+        } else if (state.step >= TOTAL) {
+          renderReview();
+        } else {
+          renderQuestion();
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
